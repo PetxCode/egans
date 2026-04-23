@@ -9,6 +9,17 @@ services:
     networks:
       - agent-network
 
+  mongodb-exporter:
+    image: percona/mongodb_exporter:latest
+    container_name: mongodb-exporter
+    restart: always
+    ports:
+      - "9216:9216"
+    command:
+      - "--mongodb.uri=mongodb://mongodb:27017"
+    depends_on:
+      - mongodb
+
   server:
     build:
       context: ./server
