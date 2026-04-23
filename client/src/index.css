@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Syne", sans-serif;
+  --font-body: "DM Sans", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --color-brand-gold: #C9A84C;
+  --color-brand-deep: #0A0F1E;
+  --color-brand-ivory: #FAFAF7;
+  --color-brand-slate: #1E293B;
+  --color-brand-mist: #F1F0EC;
+
+  --color-success: #22C55E;
+  --color-warning: #F59E0B;
+  --color-error: #EF4444;
+  --color-info: #3B82F6;
+  
+  --color-bg-light: #FAFAF7;
+  --color-surface-light: #FFFFFF;
+  --color-surface-alt-light: #F1F0EC;
+  --color-border-light: rgba(0,0,0,0.07);
+  --color-text-light: #0D0D0D;
+  --color-text-muted-light: #6B7280;
+
+  --color-bg-dark: #0A0F1E;
+  --color-surface-dark: #131929;
+  --color-surface-alt-dark: #1E293B;
+  --color-border-dark: rgba(255,255,255,0.08);
+  --color-text-dark: #F0EFE9;
+  --color-text-muted-dark: #94A3B8;
+}
+
+@layer base {
+  :root {
+    --bg-color: var(--color-bg-light);
+    --surface-color: var(--color-surface-light);
+    --surface-alt: var(--color-surface-alt-light);
+    --border-color: var(--color-border-light);
+    --text-color: var(--color-text-light);
+    --text-muted: var(--color-text-muted-light);
+    --accent-color: var(--color-brand-gold);
+  }
+
+  .dark {
+    --bg-color: var(--color-bg-dark);
+    --surface-color: var(--color-surface-dark);
+    --surface-alt: var(--color-surface-alt-dark);
+    --border-color: var(--color-border-dark);
+    --text-color: var(--color-text-dark);
+    --text-muted: var(--color-text-muted-dark);
+    --accent-color: var(--color-brand-gold);
+  }
+
+  body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-body);
+    transition: background-color 0.2s ease-out, color 0.2s ease-out;
+  }
+}

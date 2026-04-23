@@ -1,0 +1,12 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: agent-call-server
+    ports:
+      - 5000:5000
+    restart: unless-restart
+    depend-on:
+      - mongodb
+    
